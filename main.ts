@@ -839,7 +839,7 @@ requestAnimationFrame(loop);
 </body>
 </html>`;
 
-const outDir = path.join(__dirname, "out");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || path.join(__dirname, "out");
 fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, "index.html");
 fs.writeFileSync(outFile, GAME_HTML, "utf8");
